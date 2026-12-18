@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}請先登入{% endblock %}
+{% block content %}
+<h2 style="text-align:center;">⚠ 請先登入會員</h2>
+<p style="text-align:center;">此功能僅供會員使用，請先登入！</p>
+<div style="text-align:center;">
+    <a href="{% url 'login_select' %}">
+        <button style="padding:10px 20px; font-size:16px;">前往登入頁</button>
+    </a>
+</div>
+{% endblock %}

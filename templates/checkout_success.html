@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load user_tags %}
+
+{% block title %}結帳成功 - iStore{% endblock %}
+
+{% block content %}
+<style>
+    .success-container {
+        max-width: 700px;
+        margin: 40px auto;
+        background-color: #fefefe;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .success-icon {
+        font-size: 60px;
+        color: #28a745;
+        margin-bottom: 20px;
+    }
+
+    .success-title {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .order-info {
+        font-size: 18px;
+        margin-top: 10px;
+        color: #555;
+    }
+
+    .order-detail-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 30px;
+    }
+
+    .order-detail-table th, .order-detail-table td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .order-detail-table th {
+        background-color: #f8f8f8;
+    }
+
+    .home-link {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 24px;
+        font-size: 16px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    .home-link:hover {
+        background-color: #0056b3;
+    }
+
+    .upgrade-hint {
+        margin-top: 20px;
+        color: #c47b00;
+        font-size: 16px;
+    }
+</style>
+
+<div class="success-container">
+    <div class="success-icon">✅</div>
+    <div class="success-title">結帳成功！</div>
+
+    <div class="order-info">
+        <p>訂單編號：<strong>#{{ order.id }}</strong></p>
+        <p>原始金額：{{ original_total }} 元</p>
+        <p>折扣後金額：<strong>{{ final_total }} 元</strong></p>
+        <p>會員等級：<strong>{{ user.get_level_display }}</strong></p>
+    </div>
+
+    {% if user.total_spent < 100000 %}
+        <div class="upgrade-hint">
+            {% if user.total_spent < 50000 %}
+                再消費 {{ user.total_spent|subtract:50000 }} 元可升級為 <strong>優質會員（享 95 折）</strong>！
+            {% else %}
+                再消費 {{ user.total_spent|subtract:100000 }}  元可升級為 <strong>VIP會員（享 85 折）</strong>！
+            {% endif %}
+        </div>
+    {% endif %}
+
+
+    <table class="order-detail-table">
+        <tr>
+            <th>商品名稱</th>
+            <th>單價</th>
+            <th>數量</th>
+            <th>小計</th>
+        </tr>
+        {% for item in order_items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price|multiply:item.quantity }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a class="home-link" href="{% url 'home' %}">回到首頁</a>
+</div>
+{% endblock %}

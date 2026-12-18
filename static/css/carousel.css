@@ -1,0 +1,30 @@
+.carousel-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 80px;
+}
+
+.carousel-container img {
+    max-width: 600px;
+    max-height: 200px;
+    object-fit: contain;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.carousel-btn {
+    font-size: 24px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    color: #444;
+    padding: 10px;
+}
+
+.carousel-btn:hover {
+    color: #000;
+    font-weight: bold;
+}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}首頁 - iStore{% endblock %}
+
+{% block content %}
+<h2 class="welcome-text"> 歡迎來到 iStore，挑選你的蘋果商品！</h2>
+{% if products %}
+    <h2>商品列表</h2>
+   <div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <h3>{{ product.name }}</h3>
+        <p>價格：{{ product.price }}</p>
+        <p>庫存剩餘：{{ product.stock }} 件</p>
+        <img src="{{ product.image.url }}" width="150"><br>
+        {% if request.session.user_id %}
+        <form action="{% url 'add_to_cart' product.id %}" method="post">
+            {% csrf_token %}
+            <label>數量：
+                <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+            </label>
+            <button type="submit">加入購物車</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>請先選擇分類。</p>
+{% endif %}
+{% endblock %}
+
+{% block sidebar %}
+<div class="category-menu">
+    <h3> 商品分類</h3>
+    <ul class="category-list">
+        {% for category in categories %}
+            <li title="查看 {{ category.name }} 商品">
+                <a href="{% url 'category' category.id %}">{{ category.name }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

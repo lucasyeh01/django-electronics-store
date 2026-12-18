@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}管理員後台{% endblock %}
+{% block content %}
+<style>
+    .dashboard-container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-header p {
+        font-size: 18px;
+        color: #444;
+    }
+
+    .product-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .product-table th, .product-table td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+    }
+
+    .product-table th {
+        background-color: #f2f2f2;
+        color: #333;
+        font-weight: bold;
+    }
+
+    .product-image {
+        max-width: 100px;
+        border-radius: 8px;
+    }
+
+    .update-input {
+        width: 80px;
+        padding: 6px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        text-align: center;
+    }
+
+    .update-button {
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        padding: 6px 16px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .update-button:hover {
+        background-color: #0056b3;
+    }
+
+    form {
+        margin: 0;
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>管理員後台</h2>
+        <p>目前商品總庫存數量：<strong>{{ total_stock }}</strong></p>
+    </div>
+
+    <table class="product-table">
+        <tr>
+            <th>商品圖片</th>
+            <th>商品名稱</th>
+            <th>價格（元）</th>
+            <th>庫存</th>
+            <th>操作</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <form method="post" action="{% url 'admin_update_product' product.id %}">
+                {% csrf_token %}
+                <td>
+                    <img class="product-image" src="{{ product.image.url }}" alt="{{ product.name }}">
+                </td>
+                <td>{{ product.name }}</td>
+                <td>
+                    <input type="number" name="price" class="update-input" value="{{ product.price }}" required>
+                </td>
+                <td>
+                    <input type="number" name="stock" class="update-input" value="{{ product.stock }}" required>
+                </td>
+                <td>
+                    <button type="submit" class="update-button">更新</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
